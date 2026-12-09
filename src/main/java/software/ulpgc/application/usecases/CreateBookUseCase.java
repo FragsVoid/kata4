@@ -12,6 +12,15 @@ public class CreateBookUseCase {
     }
 
     public Book execute(String title, String author, Integer year) {
-        return repository.save(title, author, year);
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Title is required");
+        }
+        if (author == null || author.isBlank()) {
+            throw new IllegalArgumentException("Author is required");
+        }
+        if (year == null || year <= 0) {
+            throw new IllegalArgumentException("Year must be a positive number");
+        }
+        return repository.save(title.trim(), author.trim(), year);
     }
 }
