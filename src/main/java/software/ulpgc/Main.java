@@ -20,9 +20,9 @@ public class Main {
         GetBookUseCase getBook = new GetBookUseCase(repository);
         CreateBookUseCase createBook = new CreateBookUseCase(repository);
 
-        createBook.execute("Dune", "Frank Herbert", 1965);
-        createBook.execute("1984", "George Orwell", 1949);
-        createBook.execute("El Quijote", "Miguel de Cervantes", 1605);
+        createBook.execute("El nombre del viento", "Patrick Rothfuss", 2007);
+        createBook.execute("Cien años de soledad", "Gabriel García Márquez", 1967);
+        createBook.execute("Fahrenheit 451", "Ray Bradbury", 1953);
 
         Javalin.create(config -> {
             config.routes.get("/books", new ListBooksEndPoint(listBooks));
